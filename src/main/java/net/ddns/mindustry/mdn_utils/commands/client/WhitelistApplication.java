@@ -4,6 +4,7 @@ import arc.util.CommandHandler;
 import mindustry.gen.Call;
 import mindustry.gen.Player;
 import mindustry.net.Administration;
+import net.ddns.mindustry.mdn_utils.Configurations;
 
 public class WhitelistApplication {
     static String command = "whitelist-application";
@@ -18,6 +19,11 @@ public class WhitelistApplication {
     }
 
     private static void callback(String[] args, Player player) {
+        if (!Configurations.whitelistEnabled.bool()) {
+            Call.infoMessage(player.con(), "The whitelist-application command has been disabled.");
+            return;
+        }
+
         String uri = config.string();
 
         if (uri.isEmpty()) {
