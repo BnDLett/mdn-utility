@@ -9,6 +9,7 @@ public class Main extends Plugin {
     @Override
     public void init() {
         Configs.load();
+        Filters.load();
     }
 
     @Override
